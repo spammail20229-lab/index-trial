@@ -7,6 +7,7 @@
 <meta name="description" content="SeatBazzar helps JEE aspirants secure top colleges with lowest fees, maximum scholarships, and zero confusion in counselling. Expert guidance for any percentile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
   :root {
     --bg: #070b18;
@@ -333,10 +334,12 @@
     font-family:'DM Sans',sans-serif; font-weight:700; font-size:1rem;
     cursor:pointer; transition:0.2s; box-shadow:0 4px 20px rgba(79,142,247,0.3);
   }
-  #submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(79,142,247,0.5); }
+  #submit-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 30px rgba(79,142,247,0.5); }
+  #submit-btn:disabled { opacity:0.6; cursor:not-allowed; }
   #form-msg { text-align:center; font-size:0.85rem; margin-top:0.8rem; min-height:20px; }
   .msg-success { color:var(--accent3); }
   .msg-error { color:var(--danger); }
+  .form-notice { font-size:0.75rem; color:var(--muted); margin-top:0.6rem; font-style:italic; }
 
   /* ─── TESTIMONIALS ─── */
   #testimonials { padding:5rem 0; }
@@ -416,16 +419,6 @@
   }
   .wa-btn:hover { background:rgba(37,211,102,0.2); }
 
-  /* ─── ADMIN ─── */
-  #admin { padding:5rem 0; display:none; }
-  #admin.visible { display:block; }
-  .admin-table { width:100%; border-collapse:collapse; }
-  .admin-table th { background:rgba(255,255,255,0.06); padding:10px 14px; text-align:left; font-size:0.8rem; color:var(--muted); }
-  .admin-table td { padding:10px 14px; font-size:0.82rem; border-bottom:1px solid var(--card-border); }
-  .status-paid { color:var(--accent3); font-weight:600; }
-  .status-free { color:var(--accent); font-weight:600; }
-  .status-pending { color:var(--gold); font-weight:600; }
-
   /* ─── FOOTER ─── */
   footer {
     background:rgba(0,0,0,0.4); border-top:1px solid var(--card-border);
@@ -468,11 +461,6 @@
   .success-icon { font-size:5rem; margin-bottom:1.5rem; animation:bounce 0.6s ease; }
   .success-box h2 { font-size:2rem; margin-bottom:0.8rem; }
   .success-box p { color:var(--muted); margin-bottom:2rem; }
-  .meet-link {
-    background:rgba(6,214,160,0.1); border:1px solid rgba(6,214,160,0.3);
-    border-radius:12px; padding:1.2rem; margin:1.5rem 0; word-break:break-all;
-  }
-  .meet-link a { color:var(--accent3); font-size:0.85rem; }
 
   /* ─── STICKY MOBILE CTA ─── */
   .sticky-cta {
@@ -817,34 +805,34 @@
       <div class="booking-info">
         <p class="section-label">Book a Session</p>
         <h2>Start Your Journey<br>to the Best College</h2>
-        <p>Fill the form to book your counselling session. Our expert will reach out within 2 hours.</p>
+        <p>Fill the form below, choose your plan, and complete payment. After payment, you'll be redirected to our booking form.</p>
         <div class="step-list">
           <div class="step">
             <div class="step-num">1</div>
             <div class="step-text">
               <h4>Fill Your Details</h4>
-              <p>Name, score, preferences — takes 2 minutes.</p>
+              <p>Name, contact, preferences — takes 2 minutes.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
             <div class="step-text">
               <h4>Choose a Plan</h4>
-              <p>Free or paid — pick what suits you.</p>
+              <p>Free or paid — pick what suits you best.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-num">3</div>
             <div class="step-text">
-              <h4>Get Google Meet Link</h4>
-              <p>Auto-scheduled confirmation sent to your email.</p>
+              <h4>Secure Payment</h4>
+              <p>Razorpay checkout (skip for free plan).</p>
             </div>
           </div>
           <div class="step">
             <div class="step-num">4</div>
             <div class="step-text">
-              <h4>Join & Get Guidance</h4>
-              <p>Expert walkthrough of your best options.</p>
+              <h4>Complete Booking</h4>
+              <p>Fill final details via Google Form.</p>
             </div>
           </div>
         </div>
@@ -922,6 +910,7 @@
           <span id="btn-text">Book My Session 🚀</span>
         </button>
         <div id="form-msg"></div>
+        <p class="form-notice">✓ After payment, you will be redirected to complete your booking details via Google Form</p>
         <p style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:0.8rem;">🔒 Secure & private. We never spam.</p>
       </div>
     </div>
@@ -991,7 +980,7 @@
           How does the Google Meet session work?
           <span class="arrow">▾</span>
         </button>
-        <div class="faq-a">After you book and pay (or submit for free), you'll receive a Google Meet link via email. Join at your selected time slot and our expert will walk you through your personalized strategy, college options, and action plan.</div>
+        <div class="faq-a">After you book and pay (or submit for free), you'll receive a booking confirmation form. Complete it and we'll send you a Google Meet link. Join at your selected time slot and our expert will walk you through your personalized strategy.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
@@ -1077,29 +1066,6 @@
   </div>
 </section>
 
-<!-- ─── ADMIN PANEL ─── -->
-<section id="admin">
-  <div class="container">
-    <p class="section-label">Admin</p>
-    <h2 class="section-title">Booking Dashboard</h2>
-    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
-      <button onclick="filterAdmin('all')" class="btn-ghost" style="padding:0.5rem 1rem;font-size:0.82rem;">All</button>
-      <button onclick="filterAdmin('free')" class="btn-ghost" style="padding:0.5rem 1rem;font-size:0.82rem;">Free</button>
-      <button onclick="filterAdmin('paid')" class="btn-ghost" style="padding:0.5rem 1rem;font-size:0.82rem;">Paid</button>
-    </div>
-    <div style="background:var(--card);border:1px solid var(--card-border);border-radius:16px;overflow:auto;">
-      <table class="admin-table" id="admin-table">
-        <thead>
-          <tr>
-            <th>Name</th><th>Email</th><th>Phone</th><th>Class</th><th>Plan</th><th>Slot</th><th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="admin-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <!-- ─── FOOTER ─── -->
 <footer>
   <div class="container">
@@ -1146,15 +1112,15 @@
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <h3>Complete Your Booking</h3>
+    <h3>Complete Your Payment</h3>
     <p>You're booking the <strong id="modal-plan-name"></strong> plan</p>
     <div class="modal-pkg-row"><span>Plan</span><strong id="modal-plan-label"></strong></div>
     <div class="modal-pkg-row"><span>Session Duration</span><strong id="modal-duration"></strong></div>
     <div class="modal-price" id="modal-price"></div>
     <button class="btn-primary" style="width:100%;" id="pay-btn" onclick="initiatePayment()">
-      Pay with Razorpay 🔒
+      <span id="pay-btn-text">Pay with Razorpay 🔒</span>
     </button>
-    <p style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:0.8rem;">Secured by Razorpay · 256-bit SSL</p>
+    <p style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:0.8rem;">Secured by Razorpay · 256-bit SSL Encrypted</p>
   </div>
 </div>
 
@@ -1162,22 +1128,17 @@
 <div id="success-page">
   <div class="success-box">
     <div class="success-icon">🎉</div>
-    <h2>Booking Confirmed!</h2>
-    <p>Your counselling session has been scheduled. Check your email for the Google Meet link.</p>
-    <div class="meet-link">
-      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;">Your Google Meet Link</p>
-      <a id="meet-link-display" href="#" target="_blank">meet.google.com/abc-defg-hij</a>
-    </div>
-    <p id="success-details" style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;"></p>
-    <button class="btn-primary" onclick="closeSuccess()">← Back to Home</button>
-    <div style="margin-top:1.5rem;">
-      <a href="https://wa.me/919871606310" target="_blank" class="wa-btn">💬 Chat with Counsellor on WhatsApp</a>
-    </div>
+    <h2>Payment Successful!</h2>
+    <p id="success-msg">✅ Redirecting to booking form...</p>
   </div>
 </div>
 
 <!-- ─── SCRIPTS ─── -->
 <script>
+  // ──── CONFIGURATION ────
+  const API_BASE_URL = 'http://localhost:5000'; // Change to your deployed server URL
+  const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform';
+
   // ── Canvas animated background ──
   const canvas = document.getElementById('bgCanvas');
   const ctx = canvas.getContext('2d');
@@ -1215,7 +1176,6 @@
 
   for (let i = 0; i < 120; i++) particles.push(new Particle());
 
-  // Draw gradient orbs
   function drawOrbs() {
     const g1 = ctx.createRadialGradient(W*0.2, H*0.3, 0, W*0.2, H*0.3, W*0.4);
     g1.addColorStop(0, 'rgba(79,142,247,0.06)');
@@ -1334,7 +1294,7 @@
   // ── Packages selector ──
   let selectedPkg = { name:'free', price:0 };
   const pkgDetails = {
-    free:    { label:'Free Plan',   duration:'No session', price:0 },
+    free:    { label:'Free Plan',   duration:'No meeting', price:0 },
     starter: { label:'Starter',     duration:'15 min Meet', price:49 },
     pro:     { label:'Pro',         duration:'45 min Meet', price:249 },
     elite:   { label:'Elite',       duration:'60 min + follow-up', price:599 },
@@ -1364,7 +1324,7 @@
     const slot = document.getElementById('f-slot').value;
 
     if (!name || name.length < 2) return 'Please enter your full name.';
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please enter a valid email.';
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) return 'Please enter a valid email.';
     if (!phone || !/^[6-9]\d{9}$/.test(phone.replace(/[\s+\-]/g,''))) return 'Please enter a valid 10-digit phone number.';
     if (!cls) return 'Please select your class.';
     if (!target) return 'Please select your target exam.';
@@ -1396,14 +1356,6 @@
       ts: new Date().toISOString(),
     };
 
-    // Save locally for demo
-    const bookings = JSON.parse(localStorage.getItem('sb_bookings') || '[]');
-    // Check duplicate
-    if (bookings.find(b => b.email === booking.email && b.pkg === booking.pkg)) {
-      setMsg('You already have a booking with this email and plan.', 'error');
-      return;
-    }
-
     if (booking.price > 0) {
       // Show payment modal
       const d = pkgDetails[booking.pkg];
@@ -1414,10 +1366,8 @@
       window._pendingBooking = booking;
       document.getElementById('modal').classList.add('open');
     } else {
-      // Free — save + show success
-      bookings.push({ ...booking, status:'free' });
-      localStorage.setItem('sb_bookings', JSON.stringify(bookings));
-      showSuccess(booking);
+      // Free plan — redirect directly to Google Form
+      redirectToGoogleForm(booking);
     }
   }
 
@@ -1425,126 +1375,144 @@
     document.getElementById('modal').classList.remove('open');
   }
 
-  // ── Razorpay integration ──
+  // ──── RAZORPAY PAYMENT ────
   function initiatePayment() {
     const booking = window._pendingBooking;
     if (!booking) return;
 
-    // Check if Razorpay script is loaded
-    if (typeof Razorpay === 'undefined') {
-      // Load Razorpay script dynamically
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.onload = () => openRazorpay(booking);
-      document.head.appendChild(script);
-    } else {
-      openRazorpay(booking);
-    }
+    const payBtn = document.getElementById('pay-btn');
+    payBtn.disabled = true;
+    document.getElementById('pay-btn-text').textContent = 'Processing...';
+
+    // Call backend to create order
+    fetch(`${API_BASE_URL}/api/createOrder`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: booking.price,
+        planName: booking.pkg,
+        email: booking.email
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (!data.success) throw new Error(data.error);
+      openRazorpay(data.order, booking);
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      setMsg('❌ Failed to initiate payment: ' + error.message, 'error');
+      payBtn.disabled = false;
+      document.getElementById('pay-btn-text').textContent = 'Pay with Razorpay 🔒';
+    });
   }
 
-  function openRazorpay(booking) {
-    // In production, create order via backend API first
-    // For demo, we simulate with test key
+  function openRazorpay(order, booking) {
     const options = {
-      key: 'rzp_test_YOUR_KEY_HERE', // Replace with your Razorpay key
-      amount: booking.price * 100, // paise
-      currency: 'INR',
+      key: 'rzp_test_YOUR_KEY_ID', // Replace with your test/live key ID
+      amount: order.amount,
+      currency: order.currency,
+      order_id: order.id,
       name: 'SeatBazzar',
       description: `${booking.pkg.charAt(0).toUpperCase() + booking.pkg.slice(1)} Plan — JEE Counselling`,
       image: 'https://via.placeholder.com/80x80/4f8ef7/fff?text=SB',
+      
       prefill: {
         name: booking.name,
         email: booking.email,
-        contact: booking.phone,
+        contact: booking.phone
       },
+      
       theme: { color: '#4f8ef7' },
+      
       handler: function(response) {
-        // Payment success
-        closeModal();
-        const bookings = JSON.parse(localStorage.getItem('sb_bookings') || '[]');
-        bookings.push({
-          ...booking,
-          status: 'paid',
-          paymentId: response.razorpay_payment_id,
-        });
-        localStorage.setItem('sb_bookings', JSON.stringify(bookings));
-        showSuccess(booking);
+        verifyPayment(response, booking, order.id);
       },
+      
       modal: {
         ondismiss: function() {
           setMsg('Payment cancelled. You can try again.', 'error');
+          document.getElementById('pay-btn').disabled = false;
+          document.getElementById('pay-btn-text').textContent = 'Pay with Razorpay 🔒';
         }
       }
     };
 
     try {
       const rzp = new Razorpay(options);
-      rzp.on('payment.failed', function(resp) {
-        setMsg('Payment failed: ' + resp.error.description, 'error');
+      
+      rzp.on('payment.failed', function(response) {
+        setMsg('❌ Payment failed: ' + response.error.description, 'error');
+        document.getElementById('pay-btn').disabled = false;
+        document.getElementById('pay-btn-text').textContent = 'Pay with Razorpay 🔒';
       });
+      
       rzp.open();
-    } catch(e) {
-      // Demo fallback
-      closeModal();
-      const bookings = JSON.parse(localStorage.getItem('sb_bookings') || '[]');
-      bookings.push({ ...booking, status: 'demo-paid', paymentId: 'demo_' + Date.now() });
-      localStorage.setItem('sb_bookings', JSON.stringify(bookings));
-      showSuccess(booking);
+    } catch(error) {
+      console.error('Razorpay error:', error);
+      setMsg('❌ Failed to open payment: ' + error.message, 'error');
+      document.getElementById('pay-btn').disabled = false;
+      document.getElementById('pay-btn-text').textContent = 'Pay with Razorpay 🔒';
     }
   }
 
-  // ── Generate mock Meet link ──
-  function genMeetLink() {
-    const chars = 'abcdefghijklmnopqrstuvwxyz';
-    const seg = (n) => Array.from({length:n}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
-    return `https://meet.google.com/${seg(3)}-${seg(4)}-${seg(3)}`;
+  // ──── VERIFY PAYMENT ────
+  function verifyPayment(razorpayResponse, booking, orderId) {
+    document.getElementById('success-page').classList.add('show');
+    document.getElementById('success-msg').textContent = '⏳ Verifying payment...';
+    closeModal();
+
+    fetch(`${API_BASE_URL}/api/verifyPayment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        razorpay_order_id: orderId,
+        razorpay_payment_id: razorpayResponse.razorpay_payment_id,
+        razorpay_signature: razorpayResponse.razorpay_signature,
+        booking_data: booking
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        document.getElementById('success-msg').textContent = '🎉 Payment verified! Redirecting...';
+        
+        setTimeout(() => {
+          window.location.href = data.redirectUrl;
+        }, 2000);
+      } else {
+        throw new Error(data.error);
+      }
+    })
+    .catch(error => {
+      console.error('Verification error:', error);
+      document.getElementById('success-msg').textContent = '❌ Verification failed: ' + error.message;
+      
+      setTimeout(() => {
+        document.getElementById('success-page').classList.remove('show');
+        setMsg('❌ Payment verification failed. Please contact support.', 'error');
+        document.getElementById('pay-btn').disabled = false;
+        document.getElementById('pay-btn-text').textContent = 'Pay with Razorpay 🔒';
+      }, 3000);
+    });
   }
 
-  function showSuccess(booking) {
-    const meetLink = genMeetLink();
-    document.getElementById('meet-link-display').href = meetLink;
-    document.getElementById('meet-link-display').textContent = meetLink;
-    document.getElementById('success-details').textContent =
-      `Booked for: ${booking.name} · Plan: ${booking.pkg.toUpperCase()} · Slot: ${booking.slot}`;
-    document.getElementById('success-page').classList.add('show');
-    loadAdmin();
+  // ──── REDIRECT TO GOOGLE FORM ────
+  function redirectToGoogleForm(booking) {
+    // Build URL with query parameters
+    const params = new URLSearchParams({
+      'entry.123456': booking.name,      // Replace with your entry ID
+      'entry.789012': booking.email,
+      'entry.345678': booking.phone,
+      'entry.901234': booking.pkg,
+      'entry.567890': booking.slot
+    });
+
+    window.location.href = `${GOOGLE_FORM_URL}?${params.toString()}`;
   }
 
   function closeSuccess() {
     document.getElementById('success-page').classList.remove('show');
-  }
-
-  // ── Admin panel ──
-  function loadAdmin() {
-    const bookings = JSON.parse(localStorage.getItem('sb_bookings') || '[]');
-    renderAdmin(bookings);
-  }
-
-  function renderAdmin(bookings) {
-    if (!bookings.length) return;
-    document.getElementById('admin').classList.add('visible');
-    const tbody = document.getElementById('admin-tbody');
-    tbody.innerHTML = bookings.map(b => `
-      <tr>
-        <td>${b.name}</td>
-        <td>${b.email}</td>
-        <td>${b.phone}</td>
-        <td>${b.cls}</td>
-        <td>${b.pkg}</td>
-        <td>${b.slot}</td>
-        <td><span class="status-${b.status === 'paid' || b.status === 'demo-paid' ? 'paid' : b.status === 'free' ? 'free' : 'pending'}">
-          ${b.status === 'paid' || b.status === 'demo-paid' ? '✅ Paid' : b.status === 'free' ? '🔵 Free' : '⏳ Pending'}
-        </span></td>
-      </tr>
-    `).join('');
-  }
-
-  function filterAdmin(filter) {
-    const bookings = JSON.parse(localStorage.getItem('sb_bookings') || '[]');
-    const filtered = filter === 'all' ? bookings :
-      filter === 'paid' ? bookings.filter(b => b.status === 'paid' || b.status === 'demo-paid') :
-      bookings.filter(b => b.status === 'free');
-    renderAdmin(filtered);
   }
 
   // ── FAQ toggle ──
@@ -1558,12 +1526,9 @@
 
   // ── On load ──
   window.addEventListener('load', () => {
-    loadAdmin();
-    // Trigger first college finder
-    // findColleges(); // auto-load
+    // Initialize
   });
 </script>
 
-<!-- Razorpay loaded on demand -->
 </body>
 </html>
